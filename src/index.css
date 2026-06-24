@@ -1,0 +1,238 @@
+:root {
+  --blue: #1e3a8a;
+  --black: #111827;
+  --white: #f5f3ef;
+  --dot-color: #cbd5e1;
+  --brutal-shadow: 6px 6px 0px var(--black);
+  --brutal-shadow-sm: 3px 3px 0px var(--black);
+  --brutal-border: 3px solid var(--black);
+  
+  --font-hand: 'Caveat', cursive;
+  --font-mono: 'Space Mono', monospace;
+  --font-amatic: 'Amatic SC', cursive;
+  --font-hurricane: 'Hurricane', cursive;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--white);
+  color: var(--black);
+  font-family: var(--font-mono);
+  overflow-x: hidden;
+  /* Pronounced Dotted Paper Background */
+  background-image: radial-gradient(var(--dot-color) 2px, transparent 2px);
+  background-size: 24px 24px;
+}
+
+.brutal-box {
+  background-color: var(--white);
+  border: var(--brutal-border);
+  box-shadow: var(--brutal-shadow);
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.brutal-box.interactive:hover {
+  transform: translate(2px, 2px);
+  box-shadow: var(--brutal-shadow-sm);
+  cursor: pointer;
+}
+
+.brutal-box.interactive:active {
+  transform: translate(6px, 6px);
+  box-shadow: 0px 0px 0px var(--black);
+}
+
+.interactive-circle {
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.2s, color 0.2s;
+}
+
+.interactive-circle:hover {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0px var(--black) !important;
+}
+
+.interactive-circle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--black) !important;
+}
+
+.hand-drawn {
+  font-family: var(--font-hand);
+  font-size: 1.5rem;
+  color: var(--blue);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-hand);
+}
+
+/* Page flip 3D container */
+.journal-container {
+  perspective: 2500px;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.journal-book {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 1.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.journal-page-wrapper {
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  top: 0;
+  transform-style: preserve-3d;
+  transition: transform 1.5s cubic-bezier(0.645, 0.045, 0.355, 1);
+  transform-origin: right center;
+}
+
+.journal-page-wrapper.right {
+  left: 50%;
+  transform-origin: left center;
+}
+
+.journal-page-wrapper.left {
+  left: 0;
+}
+
+/* When a page is turned, it flips to the other side */
+.journal-page-wrapper.flipped {
+  transform: rotateY(-180deg);
+  z-index: 10 !important;
+}
+
+.journal-page-wrapper.flipped-right {
+  transform: rotateY(180deg);
+  z-index: 10 !important;
+}
+
+.journal-page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  background-color: var(--white);
+  border: var(--brutal-border);
+  box-shadow: var(--brutal-shadow);
+  padding: 0.5rem;
+  overflow: hidden;
+  
+  /* Page texture inside the book */
+  background-image: radial-gradient(#e2e8f0 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
+}
+
+/* Round the outer corners of the book */
+.journal-page-wrapper.left .journal-page {
+  border-radius: 12px 0 0 12px;
+}
+
+.journal-page-wrapper.right .journal-page {
+  border-radius: 0 12px 12px 0;
+}
+
+/* Right side of a turned page (back) */
+.journal-page.back {
+  transform: rotateY(180deg);
+}
+
+.hamburger-btn {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 100;
+  background-color: var(--white);
+  border: var(--brutal-border);
+  box-shadow: var(--brutal-shadow-sm);
+  padding: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hamburger-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px var(--black);
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -400px;
+  width: 400px;
+  height: 100vh;
+  overflow-y: auto;
+  background-color: var(--white);
+  border-left: var(--brutal-border);
+  box-shadow: -2px 0px 0px var(--black);
+  z-index: 99;
+  padding: 3rem 2rem 2rem;
+  transition: right 0.7s ease, scrollbar-color 0.3s ease;
+}
+
+/* Custom seamless scrollbar utility class */
+.custom-scrollbar {
+  /* Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.custom-scrollbar:hover {
+  scrollbar-color: var(--dot-color) transparent;
+}
+
+/* Custom transparent scrollbar for Webkit */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 4px;
+}
+
+.custom-scrollbar:hover::-webkit-scrollbar-thumb {
+  background: var(--dot-color);
+}
+
+.side-menu.open {
+  right: 0;
+}
+
+.menu-item {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  font-weight: bold;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* Image blend mode for AI generated images with white backgrounds */
+img.doodle {
+  mix-blend-mode: multiply;
+  filter: contrast(1.2) sepia(1) hue-rotate(180deg) saturate(3);
+}
+
+.doodle-blue {
+  filter: invert(15%) sepia(85%) saturate(2300%) hue-rotate(200deg) brightness(95%) contrast(90%);
+}
